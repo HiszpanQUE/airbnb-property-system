@@ -1,6 +1,6 @@
 package com.airbnb.controllers;
 
-import com.airbnb.DTOs.PropertyResponseDto;
+import com.airbnb.dtos.PropertyResponseDto;
 import com.airbnb.services.PropertyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

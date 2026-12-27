@@ -1,8 +1,8 @@
 package com.airbnb.controllers;
 
-import com.airbnb.DTOs.LoginRequestDto;
-import com.airbnb.DTOs.RegisterRequestDto;
-import com.airbnb.DTOs.UserResponseDto;
+import com.airbnb.dtos.LoginRequestDto;
+import com.airbnb.dtos.RegisterRequestDto;
+import com.airbnb.dtos.UserResponseDto;
 import com.airbnb.models.User;
 import com.airbnb.services.AuthService;
 import jakarta.servlet.http.HttpServletResponse;

@@ -1,8 +1,8 @@
 package com.airbnb.services;
 
-import com.airbnb.DTOs.LoginRequestDto;
-import com.airbnb.DTOs.RegisterRequestDto;
-import com.airbnb.DTOs.UserResponseDto;
+import com.airbnb.dtos.LoginRequestDto;
+import com.airbnb.dtos.RegisterRequestDto;
+import com.airbnb.dtos.UserResponseDto;
 import com.airbnb.exceptions.ConflictException;
 import com.airbnb.exceptions.NotFoundException;
 import com.airbnb.models.Role;

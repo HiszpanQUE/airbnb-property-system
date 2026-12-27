@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @OpenAPIDefinition(
-        info = @Info(title = "Airbnb Clone API", version = "1.0", description = "Dokumentacja API dla aplikacji Airbnb")
+        info = @Info(title = "Airbnb Clone API", version = "1.0", description = "API documentation")
 )
 public class OpenApiConfig {
 }

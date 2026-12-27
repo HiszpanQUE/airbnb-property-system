@@ -65,13 +65,13 @@ public class DataSeeder implements CommandLineRunner {
 
             userRepository.saveAll(List.of(hostJan, hostMarek, guestAnna, guestPiotr));
 
-            // Nieruchomości
+            // Properties
             Property gdanskApartment = new Property();
-            gdanskApartment.setName("Sea view apartment");
-            gdanskApartment.setDescription("Nowoczesny apartament z panoramicznym widokiem na morze, 200m od plaży.");
+            gdanskApartment.setName("Sea View Apartment");
+            gdanskApartment.setDescription("Modern apartment with a panoramic sea view, 200m from the beach.");
             gdanskApartment.setCity("Gdańsk");
             gdanskApartment.setAddress("ul. Morska 1");
-            gdanskApartment.setCountry("Polska");
+            gdanskApartment.setCountry("Poland");
             gdanskApartment.setPricePerNight(new BigDecimal("450.00"));
             gdanskApartment.setNumberOfRooms(2);
             gdanskApartment.setMaxGuests(4);
@@ -79,11 +79,11 @@ public class DataSeeder implements CommandLineRunner {
             gdanskApartment.setOwner(hostJan);
 
             Property warsawLoft = new Property();
-            warsawLoft.setName("Industrial Loft Śródmieście");
-            warsawLoft.setDescription("Przestronny loft w samym centrum Warszawy, blisko metra i Złotych Tarasów.");
-            warsawLoft.setCity("Warszawa");
+            warsawLoft.setName("Industrial Loft City Center");
+            warsawLoft.setDescription("Spacious loft in the heart of Warsaw, close to the metro and Złote Tarasy.");
+            warsawLoft.setCity("Warsaw");
             warsawLoft.setAddress("ul. Złota 44");
-            warsawLoft.setCountry("Polska");
+            warsawLoft.setCountry("Poland");
             warsawLoft.setPricePerNight(new BigDecimal("520.00"));
             warsawLoft.setNumberOfRooms(3);
             warsawLoft.setMaxGuests(5);
@@ -91,11 +91,11 @@ public class DataSeeder implements CommandLineRunner {
             warsawLoft.setOwner(hostJan);
 
             Property zakopaneHouse = new Property();
-            zakopaneHouse.setName("Góralska Chata z Widokiem na Giewont");
-            zakopaneHouse.setDescription("Drewniany dom z kominkiem, tarasem i prywatnym parkingiem blisko szlaków.");
+            zakopaneHouse.setName("Mountain Cabin with Giewont View");
+            zakopaneHouse.setDescription("Wooden house with a fireplace, terrace, and private parking near hiking trails.");
             zakopaneHouse.setCity("Zakopane");
             zakopaneHouse.setAddress("ul. Kościeliska 28");
-            zakopaneHouse.setCountry("Polska");
+            zakopaneHouse.setCountry("Poland");
             zakopaneHouse.setPricePerNight(new BigDecimal("680.00"));
             zakopaneHouse.setNumberOfRooms(4);
             zakopaneHouse.setMaxGuests(8);
@@ -103,11 +103,11 @@ public class DataSeeder implements CommandLineRunner {
             zakopaneHouse.setOwner(hostMarek);
 
             Property krakowStudio = new Property();
-            krakowStudio.setName("Przytulne Studio Kazimierz");
-            krakowStudio.setDescription("Klimatyczne mieszkanie dla pary w sercu krakowskiego Kazimierza.");
+            krakowStudio.setName("Cozy Studio Kazimierz");
+            krakowStudio.setDescription("Atmospheric apartment for a couple in the heart of Kraków's Kazimierz district.");
             krakowStudio.setCity("Kraków");
             krakowStudio.setAddress("ul. Szeroka 12");
-            krakowStudio.setCountry("Polska");
+            krakowStudio.setCountry("Poland");
             krakowStudio.setPricePerNight(new BigDecimal("260.00"));
             krakowStudio.setNumberOfRooms(1);
             krakowStudio.setMaxGuests(2);
@@ -115,11 +115,11 @@ public class DataSeeder implements CommandLineRunner {
             krakowStudio.setOwner(hostMarek);
 
             Property wroclawVilla = new Property();
-            wroclawVilla.setName("Willa z Ogrodem Biskupin");
-            wroclawVilla.setDescription("Cicha willa w zielonej dzielnicy Wrocławia, idealna na dłuższy wyjazd.");
+            wroclawVilla.setName("Garden Villa Biskupin");
+            wroclawVilla.setDescription("Quiet villa in a green neighborhood of Wrocław, ideal for a longer stay.");
             wroclawVilla.setCity("Wrocław");
             wroclawVilla.setAddress("ul. Olszewskiego 15");
-            wroclawVilla.setCountry("Polska");
+            wroclawVilla.setCountry("Poland");
             wroclawVilla.setPricePerNight(new BigDecimal("750.00"));
             wroclawVilla.setNumberOfRooms(5);
             wroclawVilla.setMaxGuests(10);
@@ -128,8 +128,8 @@ public class DataSeeder implements CommandLineRunner {
 
             propertyRepository.saveAll(List.of(gdanskApartment, warsawLoft, zakopaneHouse, krakowStudio, wroclawVilla));
 
-            //Rezerwacje
-            // ID 1: Zakończona, potwierdzona (ma już opinię)
+            // Reservations
+            // ID 1: Past, confirmed (already has a review)
             Reservation pastResWithReview = new Reservation();
             pastResWithReview.setProperty(gdanskApartment);
             pastResWithReview.setGuest(guestAnna);
@@ -138,7 +138,7 @@ public class DataSeeder implements CommandLineRunner {
             pastResWithReview.setTotalPrice(gdanskApartment.getPricePerNight().multiply(BigDecimal.valueOf(3)));
             pastResWithReview.setStatus(ReservationStatus.CONFIRMED);
 
-            // ID 2: Zakończona, potwierdzona (BEZ opinii — gotowa do testu POST /reservations/2/review dla Anny)
+            // ID 2: Past, confirmed (NO review yet — ready to test POST /reservations/2/review as Anna)
             Reservation pastResReadyToReview = new Reservation();
             pastResReadyToReview.setProperty(zakopaneHouse);
             pastResReadyToReview.setGuest(guestAnna);
@@ -147,7 +147,7 @@ public class DataSeeder implements CommandLineRunner {
             pastResReadyToReview.setTotalPrice(zakopaneHouse.getPricePerNight().multiply(BigDecimal.valueOf(3)));
             pastResReadyToReview.setStatus(ReservationStatus.CONFIRMED);
 
-            // ID 3: Zakończona, potwierdzona dla Piotra (ma już opinię)
+            // ID 3: Past, confirmed for Piotr (already has a review)
             Reservation pastPiotrRes = new Reservation();
             pastPiotrRes.setProperty(gdanskApartment);
             pastPiotrRes.setGuest(guestPiotr);
@@ -156,7 +156,7 @@ public class DataSeeder implements CommandLineRunner {
             pastPiotrRes.setTotalPrice(gdanskApartment.getPricePerNight().multiply(BigDecimal.valueOf(4)));
             pastPiotrRes.setStatus(ReservationStatus.CONFIRMED);
 
-            // ID 4: Przyszła, oczekująca (PENDING — gotowa do testu PATCH /reservations/4/confirm dla Jana)
+            // ID 4: Upcoming, pending (PENDING — ready to test PATCH /reservations/4/confirm as Jan)
             Reservation upcomingPendingRes = new Reservation();
             upcomingPendingRes.setProperty(warsawLoft);
             upcomingPendingRes.setGuest(guestAnna);
@@ -167,17 +167,17 @@ public class DataSeeder implements CommandLineRunner {
 
             reservationRepository.saveAll(List.of(pastResWithReview, pastResReadyToReview, pastPiotrRes, upcomingPendingRes));
 
-            // 4. Opinie (Reviews)
+            // 4. Reviews
             Review review1 = new Review();
             review1.setRating(5);
-            review1.setComment("Genialny widok z balkonu i wzorowy kontakt z gospodarzem. Na pewno wrócimy!");
+            review1.setComment("Amazing view from the balcony and great communication with the host. We will definitely be back!");
             review1.setProperty(gdanskApartment);
             review1.setAuthor(guestAnna);
             review1.setReservation(pastResWithReview);
 
             Review review2 = new Review();
             review2.setRating(4);
-            review2.setComment("Bardzo czysto i blisko plaży, jedyny minus to płatne parkowanie na ulicy.");
+            review2.setComment("Very clean and close to the beach. The only downside is paid street parking.");
             review2.setProperty(gdanskApartment);
             review2.setAuthor(guestPiotr);
             review2.setReservation(pastPiotrRes);

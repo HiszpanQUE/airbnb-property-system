@@ -1,6 +1,6 @@
 package com.airbnb.services;
 
-import com.airbnb.DTOs.PropertyRequestDto;
+import com.airbnb.dtos.PropertyRequestDto;
 import com.airbnb.exceptions.BadRequestException;
 import com.airbnb.exceptions.ConflictException;
 import com.airbnb.exceptions.ForbiddenException;

@@ -1,6 +1,6 @@
 package com.airbnb.controllers;
 
-import com.airbnb.DTOs.ReservationResponseDto;
+import com.airbnb.dtos.ReservationResponseDto;
 import com.airbnb.models.Reservation;
 import com.airbnb.models.User;
 import com.airbnb.services.ReservationService;

@@ -1,4 +1,4 @@
-package com.airbnb.DTOs;
+package com.airbnb.dtos;
 
 import java.time.LocalDateTime;
 

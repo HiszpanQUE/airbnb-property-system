@@ -14,7 +14,7 @@ import java.util.Optional;
 
 @Repository
 public interface PropertyRepository extends JpaRepository<Property, Long> {
-
+    @Query("SELECT p FROM Property p LEFT JOIN FETCH p.owner WHERE p.owner.id = :ownerId")
     List<Property> findAllPropertiesByOwnerId(Long ownerId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -23,6 +23,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
 
     @Query("""
             SELECT p FROM Property p
+            LEFT JOIN FETCH p.owner
             WHERE (:city IS NULL OR LOWER(p.city) = LOWER(CAST(:city AS string)))
               AND (:minPrice IS NULL OR p.pricePerNight >= :minPrice)
               AND (:maxPrice IS NULL OR p.pricePerNight <= :maxPrice)

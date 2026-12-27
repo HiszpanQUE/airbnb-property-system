@@ -1,7 +1,7 @@
 package com.airbnb.controllers;
 
-import com.airbnb.DTOs.ReviewRequestDto;
-import com.airbnb.DTOs.ReviewResponseDto;
+import com.airbnb.dtos.ReviewRequestDto;
+import com.airbnb.dtos.ReviewResponseDto;
 import com.airbnb.models.Review;
 import com.airbnb.models.User;
 import com.airbnb.services.ReviewService;

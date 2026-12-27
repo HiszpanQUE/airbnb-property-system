@@ -1,4 +1,4 @@
-package com.airbnb.DTOs;
+package com.airbnb.dtos;
 
 import com.airbnb.models.Reservation;
 import com.airbnb.models.ReservationStatus;

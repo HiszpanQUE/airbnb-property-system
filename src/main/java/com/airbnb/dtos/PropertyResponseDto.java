@@ -1,4 +1,4 @@
-package com.airbnb.DTOs;
+package com.airbnb.dtos;
 
 import com.airbnb.models.Property;
 import com.airbnb.models.PropertyType;

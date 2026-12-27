@@ -1,7 +1,7 @@
 package com.airbnb.controllers;
 
-import com.airbnb.DTOs.PropertyRequestDto;
-import com.airbnb.DTOs.PropertyResponseDto;
+import com.airbnb.dtos.PropertyRequestDto;
+import com.airbnb.dtos.PropertyResponseDto;
 import com.airbnb.models.Property;
 import com.airbnb.models.User;
 import com.airbnb.services.PropertyService;

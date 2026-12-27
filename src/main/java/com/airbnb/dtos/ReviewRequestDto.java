@@ -1,4 +1,4 @@
-package com.airbnb.DTOs;
+package com.airbnb.dtos;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

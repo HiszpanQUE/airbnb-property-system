@@ -42,7 +42,7 @@ public class Review {
     private User author;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "reservation_id", nullable = false)
+    @JoinColumn(name = "reservation_id", nullable = false, unique = true)
     @JsonIgnore
     private Reservation reservation;
 
